@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AuthLayout from "@/layouts/auth-layout";
 import { ResetPasswordForm } from "./reset-password-form";
 
-// The url Fortify's reset email links to: route('password.reset', [token, email]).
+// The url the reset email links to: /reset-password/{token}?email=...
 export const name = "password.reset";
 
 export const metadata: Metadata = { title: "Reset password" };

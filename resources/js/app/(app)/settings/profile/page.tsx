@@ -12,7 +12,7 @@ export const name = "profile.edit";
 export const metadata: Metadata = { title: "Profile settings" };
 
 // The page is stored at build; only the form, which shows the visitor's own
-// name and email, waits on Laravel.
+// name and email, waits on the backend.
 export default function Profile() {
     return (
         <>

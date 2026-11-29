@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function ProfileForm({ user, mustVerifyEmail, status }: Props) {
-    // Its own post, not the form's: Fortify answers back() with the status.
+    // Its own post, not the form's: the backend answers with the status.
     const resend = useAction(verification.send);
 
     return (

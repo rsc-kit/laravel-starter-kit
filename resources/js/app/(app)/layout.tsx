@@ -6,7 +6,7 @@ import { NavUserSkeleton } from "@/components/nav-user";
 import UserMenu from "./user-menu.section";
 
 // The shell renders at once: the sidebar, its links and the page. Only the
-// user menu waits on Laravel for the signed-in user, and only it shows a
+// user menu waits on the backend for the signed-in user, and only it shows a
 // skeleton while it does. Whether the sidebar is collapsed is the browser's
 // to remember, and it reads its own cookie (components/ui/sidebar.tsx): read
 // here, it kept every page from being stored at build.

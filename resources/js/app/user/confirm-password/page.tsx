@@ -3,7 +3,7 @@ import PasskeyVerify from "@/components/passkey-verify";
 import AuthLayout from "@/layouts/auth-layout";
 import { ConfirmPasswordForm } from "./confirm-password-form";
 
-// Where Laravel's password.confirm middleware sends someone whose
+// Where the password.confirm guard sends someone whose
 // confirmation has lapsed.
 export const name = "password.confirm";
 
