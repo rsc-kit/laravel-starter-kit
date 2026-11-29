@@ -19,7 +19,7 @@ export type UseTwoFactorAuthReturn = {
 };
 
 /**
- * Fortify's answer, or a failure: a call the password confirmation turned
+ * The backend's answer, or a failure: a call the password confirmation turned
  * away is on its way to /user/confirm-password, and has no answer to show.
  */
 async function ask<T>(call: () => Promise<unknown>): Promise<T> {

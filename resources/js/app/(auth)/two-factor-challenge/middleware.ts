@@ -1,2 +1,2 @@
-// Only for someone Fortify's login sent here with a code still to give.
+// Only for someone the login sent here with a code still to give.
 export const middleware = ["two-factor.challenged"];

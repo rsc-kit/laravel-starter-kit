@@ -33,7 +33,7 @@ export default function PasskeyVerify({
             },
         }),
         onSuccess: (response) => {
-            // Laravel's answer: the url to go on to, after signing in or confirming.
+            // The backend's answer: the url to go on to, after signing in or confirming.
             void visit((response.redirect ?? "/dashboard") as Route);
         },
     });

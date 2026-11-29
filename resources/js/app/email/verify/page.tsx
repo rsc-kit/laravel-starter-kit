@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import AuthLayout from "@/layouts/auth-layout";
 import { ResendForm } from "./resend-form";
 
-// Where `verified` sends someone who has not, and the url Fortify's
+// Where `verified` sends someone who has not, and the url the backend's
 // notification links back to.
 export const name = "verification.notice";
 

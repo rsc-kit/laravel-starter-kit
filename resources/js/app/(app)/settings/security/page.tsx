@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Security settings" };
 type Settings = ManagePasskeysProps & ManageTwoFactorProps;
 
 // The password form is the same for everyone and is stored at build; the
-// visitor's two-factor state and passkeys wait on Laravel.
+// visitor's two-factor state and passkeys wait on the backend.
 export default async function Security() {
     const { passwordRules } = await rpc<{ passwordRules: string }>("Shared.auth");
 
