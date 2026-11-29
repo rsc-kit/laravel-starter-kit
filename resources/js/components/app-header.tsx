@@ -36,6 +36,7 @@ import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import type { BreadcrumbItem, NavItem, User } from '@/types';
+import { kit } from '@/kit';
 
 type Props = {
     user: User;
@@ -53,12 +54,12 @@ const mainNavItems: NavItem[] = [
 const rightNavItems: NavItem[] = [
     {
         title: 'Repository',
-        href: 'https://github.com/rsc-kit/laravel-starter-kit',
+        href: kit.repository,
         icon: Folder,
     },
     {
         title: 'Documentation',
-        href: 'https://docs.rsc-kit.dev/hosts/laravel/starter-kit/',
+        href: kit.docs,
         icon: BookOpen,
     },
 ];
