@@ -7,7 +7,7 @@ export default function AuthSplitLayout({
     title,
     description,
 }: AuthLayoutProps) {
-    const name = import.meta.env.VITE_APP_NAME || 'Laravel';
+    const name = import.meta.env.VITE_APP_NAME || 'rsc-kit';
 
     return (
         <div className="relative grid h-dvh flex-col items-center justify-center px-8 sm:px-0 lg:max-w-none lg:grid-cols-2 lg:px-0">

@@ -1,30 +1,26 @@
 import Link from '@rsc-kit/core/Link';
 import type { User } from '@/types';
 
+const quiet =
+    'inline-flex items-center rounded-full px-4 py-1.5 text-sm text-[var(--kit-ink)] transition-colors hover:bg-[var(--kit-rule)]';
+const outlined =
+    'inline-flex items-center rounded-full border border-[var(--kit-rule)] px-4 py-1.5 text-sm font-medium text-[var(--kit-ink)] transition-colors hover:border-[var(--kit-ink)]';
+
 export async function WelcomeNav() {
     const user = await rpc<User | null>('Shared.user');
 
     return (
-        <nav className="flex items-center justify-end gap-4">
+        <nav className="flex items-center gap-1.5">
             {user ? (
-                <Link
-                    href="/dashboard"
-                    className="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
-                >
+                <Link href="/dashboard" className={outlined}>
                     Dashboard
                 </Link>
             ) : (
                 <>
-                    <Link
-                        href="/login"
-                        className="inline-block rounded-sm border border-transparent px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#19140035] dark:text-[#EDEDEC] dark:hover:border-[#3E3E3A]"
-                    >
+                    <Link href="/login" className={quiet}>
                         Log in
                     </Link>
-                    <Link
-                        href="/register"
-                        className="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
-                    >
+                    <Link href="/register" className={outlined}>
                         Register
                     </Link>
                 </>

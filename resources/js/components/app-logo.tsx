@@ -2,7 +2,7 @@
 import AppLogoIcon from '@/components/app-logo-icon';
 
 export default function AppLogo() {
-    const name = import.meta.env.VITE_APP_NAME || 'Laravel';
+    const name = import.meta.env.VITE_APP_NAME || 'rsc-kit';
 
     return (
         <>

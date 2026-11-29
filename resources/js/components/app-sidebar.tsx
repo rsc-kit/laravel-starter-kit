@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/sidebar';
 import type { ReactNode } from 'react';
 import type { NavItem } from '@/types';
+import { kit } from '@/kit';
 
 const mainNavItems: NavItem[] = [
     {
@@ -28,12 +29,12 @@ const mainNavItems: NavItem[] = [
 const footerNavItems: NavItem[] = [
     {
         title: 'Repository',
-        href: 'https://github.com/rsc-kit/laravel-starter-kit',
+        href: kit.repository,
         icon: FolderGit2,
     },
     {
         title: 'Documentation',
-        href: 'https://docs.rsc-kit.dev/hosts/laravel/starter-kit/',
+        href: kit.docs,
         icon: BookOpen,
     },
 ];
