@@ -12,9 +12,9 @@
         "php": "^8.3",
         "laravel/chisel": "^0.1.0",
         "laravel/fortify": "^1.37.2",
-        "laravel/framework": "^13.17",
+        "laravel/framework": "^13.43",
         "laravel/tinker": "^3.0",
-        "rsc-kit/laravel": "^0.33.0"
+        "rsc-kit/laravel": "^0.34.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
