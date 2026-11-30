@@ -35,6 +35,7 @@ class Profile
     }
 
     #[Middleware('verified')]
+    #[Middleware('throttle:6,1')]
     public function destroy(ProfileDeleteRequest $request): RedirectResponse
     {
         $user = $request->user();
