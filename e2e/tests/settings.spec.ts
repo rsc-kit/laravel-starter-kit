@@ -56,6 +56,30 @@ test('the security page asks for the password first, then changes it', async ({ 
     await expect(page).toHaveURL(/\/dashboard/);
 });
 
+test('changing the password signs every other browser out', async ({ page, browser }) => {
+    const user = await signedUp(page);
+    const elsewhere = await browser.newContext();
+    const other = await elsewhere.newPage();
+
+    await logIn(other, user);
+    await expect(other).toHaveURL(/\/dashboard/);
+
+    await onSecurityPage(page, user);
+    await page.getByLabel('Current password').filter({ visible: true }).fill(user.password);
+    await page.getByLabel('New password').filter({ visible: true }).fill('another-new-password');
+    await page.getByLabel('Confirm password').filter({ visible: true }).fill('another-new-password');
+    await page.getByTestId('update-password-button').click();
+    await expect(page.getByText('Password updated.')).toBeVisible();
+
+    // The browser that changed it stays signed in; the other is a guest's now.
+    await other.goto('/dashboard');
+    await expect(other).toHaveURL(/\/login/);
+    await page.goto('/dashboard');
+    await expect(page).toHaveURL(/\/dashboard/);
+
+    await elsewhere.close();
+});
+
 test('a deleted account cannot sign in again', async ({ page }) => {
     const user = await signedUp(page);
 

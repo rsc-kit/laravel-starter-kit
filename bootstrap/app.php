@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\EnsureEmailIsUnverified;
 use App\Http\Middleware\EnsureTwoFactorChallenge;
 use Illuminate\Foundation\Application;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Named for the pages' middleware.ts, which guard in Laravel's own
         // vocabulary: what Fortify's challenge and prompt views checked.
         $middleware->alias([
+            'auth' => Authenticate::class,
             'two-factor.challenged' => EnsureTwoFactorChallenge::class,
             'unverified' => EnsureEmailIsUnverified::class,
         ]);
