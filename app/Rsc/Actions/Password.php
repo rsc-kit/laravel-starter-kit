@@ -29,7 +29,9 @@ class Password
         return $fortify->store($request);
     }
 
+    // A session someone else is holding is not a place to guess from.
     #[Middleware('auth')]
+    #[Middleware('throttle:6,1')]
     public function confirm(Request $request, ConfirmablePasswordController $fortify): Responsable
     {
         return $fortify->store($request);
