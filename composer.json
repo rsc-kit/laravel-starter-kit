@@ -44,6 +44,7 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
+            "@php -r \"file_put_contents('.env', preg_replace_callback('/^(RSC_HOST_CALL_SECRET|RSC_SIGNING_SECRET)=$/m', fn () => func_get_arg(0)[1].'=\\\"'.base64_encode(random_bytes(32)).'\\\"', file_get_contents('.env')));\"",
             "@php artisan migrate --force",
             "npm install",
             "npm run build"
