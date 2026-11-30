@@ -1,0 +1,80 @@
+name: e2e
+
+# The journeys in e2e/, against this kit. The Go and JS kits run the same
+# suite from this repository against themselves; see e2e/playwright.config.ts.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+
+    env:
+      APP_URL: http://localhost:3000
+      RSC_BACKEND: http://127.0.0.1:8000
+      # Test values: the renderer and Laravel only need to agree.
+      RSC_HOST_CALL_SECRET: e2e-host-call-secret
+      RSC_SIGNING_SECRET: e2e-signing-secret
+      MAIL_MAILER: smtp
+      MAIL_HOST: 127.0.0.1
+      MAIL_PORT: 2525
+      # SQLite takes one writer at a time, and four workers writing the
+      # database cache at once answer "database is locked".
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Setup Application
+        run: composer setup
+
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm install && npx playwright install --with-deps chromium
+
+      # Four workers and --no-reload: the renderer's host calls need a worker
+      # free while the page that made them is still being proxied.
+      - name: Start the kit
+        run: |
+          PHP_CLI_SERVER_WORKERS=4 php artisan serve --port=8000 --no-reload > php.log 2>&1 &
+          PORT=3000 npm start > renderer.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:3000/login && break; sleep 1; done
+
+      - name: Run the suite
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Logs
+        if: failure()
+        run: tail -n 200 php.log renderer.log storage/logs/*.log || true
+
+      - name: Traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: e2e/test-results
+          retention-days: 7
