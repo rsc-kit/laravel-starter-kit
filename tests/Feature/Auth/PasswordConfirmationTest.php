@@ -41,4 +41,19 @@ class PasswordConfirmationTest extends TestCase
             ->assertJsonValidationErrors(['password'], 'validationErrors')
             ->assertSessionMissing('auth.password_confirmed_at');
     }
+
+    public function test_password_confirmation_is_limited()
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (range(1, 6) as $_) {
+            $this->action('Password.confirm', ['password' => 'wrong-password'], from: '/user/confirm-password')
+                ->assertUnprocessable();
+        }
+
+        // Even the right one, once the tries are spent.
+        $this->action('Password.confirm', ['password' => 'password'], from: '/user/confirm-password')
+            ->assertTooManyRequests()
+            ->assertSessionMissing('auth.password_confirmed_at');
+    }
 }

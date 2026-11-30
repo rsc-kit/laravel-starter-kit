@@ -37,6 +37,62 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
+    public function test_reset_password_link_request_is_answered_the_same_for_any_address()
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $known = $this->action('Password.email', ['email' => $user->email], from: '/forgot-password');
+        $knownStatus = session('status');
+        $this->flushSession();
+
+        $unknown = $this->action('Password.email', ['email' => 'nobody@example.com'], from: '/forgot-password');
+        $unknownStatus = session('status');
+        $this->flushSession();
+
+        // Asked again within the minute: no second mail, and no saying so.
+        $again = $this->action('Password.email', ['email' => $user->email], from: '/forgot-password');
+        $againStatus = session('status');
+
+        foreach ([$known, $unknown, $again] as $response) {
+            $response->assertOk()->assertJson(['redirect' => '/forgot-password'])->assertJsonMissingPath('validationErrors');
+            $this->assertSame($known->json(), $response->json());
+        }
+
+        $this->assertSame('We have emailed your password reset link.', $knownStatus);
+        $this->assertSame($knownStatus, $unknownStatus);
+        $this->assertSame($knownStatus, $againStatus);
+
+        Notification::assertSentToTimes($user, ResetPassword::class, 1);
+        Notification::assertCount(1);
+    }
+
+    public function test_reset_password_link_requests_are_limited_by_address()
+    {
+        Notification::fake();
+
+        foreach (range(1, 6) as $_) {
+            $this->action('Password.email', ['email' => 'nobody@example.com'], from: '/forgot-password')
+                ->assertJson(['redirect' => '/forgot-password']);
+        }
+
+        // The seventh in a minute, for an account that exists: refused, unsent.
+        $user = User::factory()->create();
+
+        $this->action('Password.email', ['email' => $user->email], from: '/forgot-password')
+            ->assertTooManyRequests();
+
+        Notification::assertNothingSent();
+
+        // Someone elsewhere is not kept waiting by it.
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
+            ->action('Password.email', ['email' => $user->email], from: '/forgot-password')
+            ->assertJson(['redirect' => '/forgot-password']);
+
+        Notification::assertSentTo($user, ResetPassword::class);
+    }
+
     public function test_reset_password_screen_can_be_rendered()
     {
         Notification::fake();

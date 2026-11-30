@@ -120,4 +120,22 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_deleting_the_account_is_limited()
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user);
+
+        foreach (range(1, 6) as $_) {
+            $this->action('Profile.destroy', ['password' => 'wrong-password'], from: '/settings/profile')
+                ->assertUnprocessable();
+        }
+
+        // Even the right one, once the tries are spent.
+        $this->action('Profile.destroy', ['password' => 'password'], from: '/settings/profile')
+            ->assertTooManyRequests();
+
+        $this->assertNotNull($user->fresh());
+    }
 }
