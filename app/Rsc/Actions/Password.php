@@ -17,7 +17,10 @@ use Laravel\Fortify\Http\Requests\SendPasswordResetLinkRequest;
  */
 class Password
 {
+    // Six a minute from one address, counted before anyone is looked up; the
+    // answer after that is the same whether or not the address is an account's.
     #[Middleware('guest')]
+    #[Middleware('throttle:6,1')]
     public function email(SendPasswordResetLinkRequest $request, PasswordResetLinkController $fortify): Responsable
     {
         return $fortify->store($request);
